@@ -44,13 +44,28 @@
   ::selection { background: #EBCF9E; color: #131210; }
   @keyframes banwagGlow { 0%,100% { opacity: .5; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 1; transform: translate(-50%,-50%) scale(1.07); } }
   @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .marquee-track { display: inline-block; padding: 15px 0; animation: marquee 34s linear infinite; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .marquee-award { padding-left: 28px; }
+  .marquee-award::after { content: '·'; margin-left: 28px; }
+  .award-link { display: inline-block; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .award-link:focus-visible, [data-clip]:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   [data-reveal] { transition: opacity .6s ease-out, transform .6s ease-out; }
   [data-reveal].armed { opacity: 0; transform: translateY(14px); }
   [data-reveal].armed.in { opacity: 1; transform: none; }
+  [data-news] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 760px) {
+    [data-news] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    [data-news] { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (prefers-reduced-motion: reduce) {
     [data-reveal] { opacity: 1 !important; transform: none !important; transition: none; }
     .glow-breathe { animation: none !important; }
-    .marquee-track { animation: none !important; }
+    .marquee-track { animation: none; display: block; white-space: normal; text-align: center; }
+    .marquee-award { display: inline-block; padding: 4px 8px; }
+    .marquee-award::after { content: none; }
+    .marquee-track [aria-hidden] { display: none; }
   }
 </style>
 </helmet>
@@ -94,10 +109,13 @@
   <div style="position: relative; background: radial-gradient(ellipse 95% 520px at 50% 0%, rgba(235,207,158,0.13) 0%, rgba(235,207,158,0.04) 44%, rgba(19,18,16,0) 74%);">
 
     <!-- ============ AWARD MARQUEE ============ -->
-    <div data-screen-label="Award band" style="background: #3E6B35; color: #F3E9D6; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(0,0,0,0.15); border-bottom: 1px solid rgba(0,0,0,0.15);">
-      <div class="marquee-track" style="display: inline-block; padding: 15px 0; animation: marquee 34s linear infinite; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;">
-        <span style="padding: 0 28px;">Grand Prix Malasakit Award</span>·<span style="padding: 0 28px;">Gold — Place Making</span>·<span style="padding: 0 28px;">Red Award</span>·<span style="padding: 0 28px;">Good Design Award Philippines 2026</span>·<span style="padding: 0 28px;">Grand Prix Malasakit Award</span>·<span style="padding: 0 28px;">Gold — Place Making</span>·<span style="padding: 0 28px;">Red Award</span>·<span style="padding: 0 28px;">Good Design Award Philippines 2026</span>·
+    <div data-screen-label="Award band" style="background: #3E6B35; color: #F3E9D6; overflow: clip; white-space: nowrap; border-top: 1px solid rgba(0,0,0,0.15); border-bottom: 1px solid rgba(0,0,0,0.15);">
+      <div class="marquee-track">
+        <span class="marquee-award">Grand Prix Malasakit Award</span><span class="marquee-award">Gold — Place Making</span><span class="marquee-award">Red Award</span><span class="marquee-award">Good Design Award Philippines 2026</span><span aria-hidden="true"><span class="marquee-award">Grand Prix Malasakit Award</span><span class="marquee-award">Gold — Place Making</span><span class="marquee-award">Red Award</span><span class="marquee-award">Good Design Award Philippines 2026</span></span>
       </div>
+    </div>
+    <div style="background: #3E6B35; color: #F3E9D6; padding: 10px 16px; text-align: center; font-size: 14px;">
+      <a class="award-link" href="https://www.g-mark.org/en/gallery/winners/39653?text=banwag">Japan Good Design Award 2026 (G Mark)</a>
     </div>
 
     <!-- ============ CITATION ============ -->
@@ -155,6 +173,7 @@
       <div style="max-width: 1180px; margin: 0 auto; padding: 0 44px;">
         <div data-reveal style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #EBCF9E;">How it was built — &ldquo;Build by Numbers&rdquo;</div>
         <h2 data-reveal style="font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 700; line-height: 1.1; margin: 14px 0 0; letter-spacing: -0.01em; max-width: 720px;">Every pole digitally mapped, numbered, and pre-cut.</h2>
+        <p style="margin: 16px 0 0; font-size: 15px;"><a href="https://www.summum.engineering/portfolio/banwag-pharos/" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: .2em;">Read Summum Engineering&rsquo;s structural notes ↗</a></p>
       </div>
 
       <div data-reveal style="max-width: 1180px; margin: 40px auto 0; padding: 0 44px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; border-top: 1px solid rgba(235,207,158,0.2); border-bottom: 1px solid rgba(235,207,158,0.2);">
@@ -204,11 +223,38 @@
     <div style="max-width: 1180px; margin: 0 auto;">
       <div data-reveal style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #3E6B35;">The Newsstand</div>
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 10px;">
-        <h2 data-reveal style="font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 700; line-height: 1.08; margin: 0; letter-spacing: -0.01em; max-width: 620px;">Nine front pages carried the news.</h2>
-        <div data-reveal style="font-size: 15px; color: #5b5344; max-width: 300px;">Coverage of the Good Design Award Philippines 2026 and Banwag&rsquo;s Grand Prix Malasakit win. Tap a clipping to read it.</div>
+        <h2 data-reveal style="font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 700; line-height: 1.08; margin: 0; letter-spacing: -0.01em; max-width: 620px;">Awards and press coverage.</h2>
+        <div data-reveal style="font-size: 15px; color: #5b5344; max-width: 300px;">Explore Banwag&rsquo;s official Japan Good Design Award listing, architecture features, and coverage of its Philippine awards.</div>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px;" data-news>
+      <div style="display: grid; gap: 22px; margin-top: 40px;" data-news>
+        <a data-clip href="https://www.g-mark.org/en/gallery/winners/39653?text=banwag" target="_blank" rel="noopener" style="background: #fff; border: 1px solid rgba(28,26,21,0.14); border-radius: 4px; padding: 22px; box-shadow: 4px 8px 20px rgba(28,26,21,0.1); transition: transform .28s ease, box-shadow .28s ease; transform: rotate(0.6deg); color: #1c1a15;">
+          <div style="font-family: 'Newsreader', serif; font-size: 20px; font-weight: 500; border-bottom: 2px solid #1c1a15; padding-bottom: 9px;">Official award listing</div>
+          <div style="font-size: 17px; font-weight: 700; line-height: 1.3; margin-top: 12px;">Banwag receives Japan&rsquo;s 2026 Good Design Award</div>
+          <p style="font-size: 15px; line-height: 1.45; margin: 8px 0 0;">Banwag, a bamboo pavilion for community gatherings in Parang, Maguindanao del Norte, received Japan&rsquo;s 2026 Good Design Award (G Mark). The Japan Institute of Design Promotion announced the results on October 15, 2026.</p>
+          <div style="font-size: 13px; color: #5b5344; margin-top: 14px; font-weight: 600;">View Banwag in the official award gallery</div>
+        </a>
+        <a data-clip href="https://kanto.ph/spaces/architecture/calculated-craft-studio-impossible-projects/" target="_blank" rel="noopener" style="background: #fff; border: 1px solid rgba(28,26,21,0.14); border-radius: 4px; padding: 22px; box-shadow: 4px 8px 20px rgba(28,26,21,0.1); transition: transform .28s ease, box-shadow .28s ease; transform: rotate(-0.8deg); color: #1c1a15;">
+          <div style="font-family: 'Newsreader', serif; font-size: 20px; font-weight: 500; border-bottom: 2px solid #1c1a15; padding-bottom: 9px;">Kanto</div>
+          <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7d63; margin-top: 12px;">Designer interview · May 1, 2025</div>
+          <div style="font-size: 17px; font-weight: 700; line-height: 1.3; margin-top: 8px;">How Banwag was built by numbers</div>
+          <p style="font-size: 15px; line-height: 1.45; margin: 8px 0 0;">Jasper Niens and Enrico Atienza explain how numbered bamboo components helped their team assemble the dome on site in two and a half weeks.</p>
+          <div style="font-size: 13px; color: #5b5344; margin-top: 14px; font-weight: 600;">Read the Kanto interview ↗</div>
+        </a>
+        <a data-clip href="https://dam-online.de/en/veranstaltung/sulog-filipino-architecture-in-the-crosscurrents/" target="_blank" rel="noopener" style="background: #fff; border: 1px solid rgba(28,26,21,0.14); border-radius: 4px; padding: 22px; box-shadow: 4px 8px 20px rgba(28,26,21,0.1); transition: transform .28s ease, box-shadow .28s ease; transform: rotate(0.7deg); color: #1c1a15;">
+          <div style="font-family: 'Newsreader', serif; font-size: 20px; font-weight: 500; border-bottom: 2px solid #1c1a15; padding-bottom: 9px;">Deutsches Architekturmuseum</div>
+          <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7d63; margin-top: 12px;">Exhibition catalogue · 2025</div>
+          <div style="font-size: 17px; font-weight: 700; line-height: 1.3; margin-top: 8px;">Banwag Pharos at Frankfurt&rsquo;s <em>Sulog</em> exhibition</div>
+          <p style="font-size: 15px; line-height: 1.45; margin: 8px 0 0;">Timothy Augustus Ong profiles Banwag as a civic gathering space and traces its bamboo construction on pages 114–117 of the exhibition catalogue.</p>
+          <div style="font-size: 13px; color: #5b5344; margin-top: 14px; font-weight: 600;">View the exhibition and catalogue ↗</div>
+        </a>
+        <a data-clip href="https://www.hethoutblad.nl/nieuws/fillippijnse-eer-voor-duurzaam-the-banwag-ontworpen-in-rotterdam/92307/" target="_blank" rel="noopener" style="background: #fff; border: 1px solid rgba(28,26,21,0.14); border-radius: 4px; padding: 22px; box-shadow: 4px 8px 20px rgba(28,26,21,0.1); transition: transform .28s ease, box-shadow .28s ease; transform: rotate(-0.6deg); color: #1c1a15;">
+          <div style="font-family: 'Newsreader', serif; font-size: 20px; font-weight: 500; border-bottom: 2px solid #1c1a15; padding-bottom: 9px;">Het Houtblad</div>
+          <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7d63; margin-top: 12px;">Trade press · Jul 2, 2026</div>
+          <div style="font-size: 17px; font-weight: 700; line-height: 1.3; margin-top: 8px;">A Dutch timber journal looks at Banwag&rsquo;s design</div>
+          <p style="font-size: 15px; line-height: 1.45; margin: 8px 0 0;">The article covers Banwag&rsquo;s Philippine awards and examines the bamboo frame, steel joints, and parametric design behind its form.</p>
+          <div style="font-size: 13px; color: #5b5344; margin-top: 14px; font-weight: 600;">Read the article in Dutch ↗</div>
+        </a>
         <a data-clip href="https://www.designcenter.gov.ph/good-design-award-philippines" target="_blank" rel="noopener" style="background: #fff; border: 1px solid rgba(28,26,21,0.14); border-radius: 4px; padding: 22px; box-shadow: 4px 8px 20px rgba(28,26,21,0.1); transition: transform .28s ease, box-shadow .28s ease; transform: rotate(-1.4deg); color: #1c1a15;">
           <div style="font-family: 'Newsreader', serif; font-size: 20px; font-weight: 500; border-bottom: 2px solid #1c1a15; padding-bottom: 9px;">Design Center PH</div>
           <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a7d63; margin-top: 12px;">Good Design Award Philippines</div>
